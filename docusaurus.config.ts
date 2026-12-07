@@ -62,7 +62,7 @@ const config: Config = {
         {
           to: '/blog',
           label: 'Blog',
-          position: 'right',
+          position: 'left',
         },
         {
           href: 'https://github.com/daflynn3113/daflynn3113.github.io',
