@@ -7,7 +7,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 const config: Config = {
   title: 'David A. Flynn | Technical Writer',
   tagline: 'Software Documentation | API Documentation | Docs-as-Code | AI Documentation',
-  favicon: 'img/favicon.ico',
+  favicon: 'img/gs_logo.png',
 
   // Set the production URL of your site here
   url: 'https://' + 'daflynn3113.github.io',
