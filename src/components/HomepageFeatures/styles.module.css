@@ -1,19 +1,31 @@
 
 .features {
   width: 100%;
-  padding: 3rem 0 4rem;
+  padding: 0;
+}
+
+.features > div {
+  width: min(100% - 2rem, 1440px);
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+.features > div > :global(.row) {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.5vw, 1.5rem);
 }
 
 .featureItem {
   display: flex;
   align-items: flex-start;
-  gap: 1.25rem;
-  padding: 1.5rem;
-  margin-bottom: 1rem;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: clamp(0.75rem, 1.2vw, 1.25rem);
 }
 
 .featureIcon {
-  flex: 0 0 64px;
+  flex: 0 0 44px;
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -21,8 +33,8 @@
 
 .featureIcon svg {
   display: block;
-  width: 64px;
-  height: 64px;
+  width: 44px;
+  height: 44px;
 }
 
 .featureContent {
@@ -31,25 +43,39 @@
 }
 
 .featureContent h3 {
-  margin-top: 0;
-  margin-bottom: 0.65rem;
-  font-size: 1.25rem;
+  margin: 0 0 0.4rem;
+  font-size: clamp(0.95rem, 1.15vw, 1.15rem);
   font-weight: 600;
 }
 
 .featureContent p {
-  margin-bottom: 0;
+  margin: 0;
   color: var(--ifm-color-emphasis-700);
-  line-height: 1.7;
+  font-size: 0.92rem;
+  line-height: 1.55;
 }
 
-@media (max-width: 576px) {
-  .features {
-    padding: 2rem 0;
+@media screen and (max-width: 1100px) {
+  .features > div > :global(.row) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .features > div {
+    width: min(100% - 1.5rem, 480px);
+  }
+
+  .features > div > :global(.row) {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
   }
 
   .featureItem {
-    padding: 1rem 0.5rem;
-    gap: 1rem;
+    padding: 0.85rem 0.25rem;
+  }
+
+  .featureContent h3 {
+    font-size: 1.05rem;
   }
 }

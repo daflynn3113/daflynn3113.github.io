@@ -1,6 +1,5 @@
 
 import type {ReactNode} from 'react';
-import clsx from 'clsx';
 import Heading from '@theme/Heading';
 import styles from './styles.module.css';
 
@@ -83,7 +82,7 @@ const FeatureList: FeatureItem[] = [
 
 function Feature({title, icon, description}: FeatureItem) {
   return (
-    <div className={clsx('col col--6', styles.featureItem)}>
+    <div className={styles.featureItem}>
       <div className={styles.featureIcon}>
         {icon}
       </div>

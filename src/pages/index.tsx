@@ -12,10 +12,9 @@ export default function Home(): ReactNode {
       description="David A. Flynn — technical writer and software documentation specialist with more than 16 years of professional experience.">
       <header className={styles.heroBanner}>
         <div className="container">
-          <h1 className={styles.heroTitle}>David A. Flynn</h1>
-          <p className={styles.heroSubtitle}>
+          <h1 className={styles.heroTitle}>
             Technical Writer &amp; Documentation Specialist
-          </p>
+          </h1>
           <p className={styles.heroDescription}>
             More than 16 years of professional experience creating clear,
             structured documentation for software and hardware products.
