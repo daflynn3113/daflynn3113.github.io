@@ -5,19 +5,18 @@ import type * as Preset from '@docusaurus/preset-classic';
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 const config: Config = {
-  title: 'David A. Flynn | AI Documentation Engineer',
-  tagline: 'Docs-as-Code, OpenAPI Specs & AI-Ready Technical Content',
+  title: 'David A. Flynn | Technical Writer',
+  tagline: 'Software Documentation | API Documentation | Docs-as-Code | AI Documentation',
   favicon: 'img/favicon.ico',
 
-  // Set the production url of your site here
+  // Set the production URL of your site here
   url: 'https://' + 'daflynn3113.github.io',
   baseUrl: '/',
 
-  // GitHub pages deployment config.
+  // GitHub Pages deployment config.
   organizationName: 'daflynn3113',
   projectName: 'daflynn3113.github.io',
   trailingSlash: false,
-
 
   onBrokenLinks: 'throw',
 
@@ -72,7 +71,7 @@ const config: Config = {
       title: 'David A. Flynn',
       logo: {
         alt: 'David A. Flynn Logo',
-        src: 'img/logo.svg',
+        src: 'img/gs_logo.png',
       },
       items: [
         {
