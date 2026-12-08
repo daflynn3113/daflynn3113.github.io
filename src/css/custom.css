@@ -59,10 +59,54 @@ body {
   color: var(--ifm-link-color);
 }
 
-.title_f1Hy {
+.title_f1Hy,
+.pageTitle {
   font-size: 24px !important;
   font-weight: 700 !important;
   line-height: 1.3 !important;
   margin-top: 0 !important;
   margin-bottom: 6px !important;
+}
+
+/* Secondary section heading */
+main h2.portfolioSectionTitle {
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+/* Two-column Skills grid */
+.portfolioCardGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+/* Individual Skill card */
+.portfolioCard {
+  display: block;
+  padding: 1.25rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 8px;
+  background: var(--ifm-background-surface-color);
+  color: inherit;
+  text-decoration: none;
+}
+
+.portfolioCard:hover {
+  border-color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+.portfolioCard h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.portfolioCard p {
+  margin: 0;
+  color: var(--ifm-color-emphasis-700);
+  line-height: 1.5;
 }

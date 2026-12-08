@@ -4,6 +4,9 @@ import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
 const config: Config = {
+  plugins: [
+  require.resolve('./plugins/portfolio-data'),
+  ],
   title: 'David A. Flynn | Technical Writer',
   tagline:
     'Software Documentation | API Documentation | Docs-as-Code | AI Documentation',

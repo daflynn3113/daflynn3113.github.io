@@ -1,0 +1,139 @@
+
+schemaVersion: 1
+
+items:
+
+  # ==========================================
+  # SKILL CATEGORIES
+  # ==========================================
+
+  - id: user-manuals
+    itemType: skillCategory
+    title: User Manuals
+    description: Professional software and hardware documentation, including Windows and macOS application manuals.
+    icon: user-manuals
+    path: /user-manuals
+    parentMenuID: null
+    sortOrder: 1
+    status: available
+
+  - id: api-documentation
+    itemType: skillCategory
+    title: API Documentation
+    description: OpenAPI specifications, endpoint descriptions, request and response examples, and mock-server workflows.
+    icon: api-documentation
+    path: /api-documentation
+    parentMenuID: null
+    sortOrder: 2
+    status: available
+
+  - id: docs-as-code
+    itemType: skillCategory
+    title: Docs-as-Code
+    description: Markdown, Docusaurus, Git, GitHub, and documentation engineering workflows.
+    icon: docs-as-code
+    path: /docs-as-code
+    parentMenuID: null
+    sortOrder: 3
+    status: available
+
+  - id: ai-documentation
+    itemType: skillCategory
+    title: AI Documentation
+    description: AI-ready documentation, AI-assisted workflows, and documentation engineering.
+    icon: ai-documentation
+    path: /ai-documentation
+    parentMenuID: null
+    sortOrder: 4
+    status: available
+
+  # ==========================================
+  # SKILLS
+  # ==========================================
+
+  - id: software-user-manuals
+    itemType: skill
+    title: Software User Manuals
+    description: User documentation for Windows and macOS applications.
+    path: /skills/software-user-manuals
+    parentMenuID: user-manuals
+    sortOrder: 1
+    status: available
+
+  - id: hardware-user-manuals
+    itemType: skill
+    title: Hardware User Manuals
+    description: User documentation for hardware products.
+    path: /skills/hardware-user-manuals
+    parentMenuID: user-manuals
+    sortOrder: 2
+    status: available
+
+  # ==========================================
+  # WORK SAMPLES — SOFTWARE USER MANUALS
+  # ==========================================
+
+  - id: netoptimizer
+    itemType: workSample
+    title: NetOptimizer
+    organization: WebMinds
+    description:
+      brief: Software user manual.
+    path: /work-samples/netoptimizer
+    parentMenuID: software-user-manuals
+    skillIDs:
+      - software-user-manuals
+    sortOrder: 1
+    status: in-progress
+
+  - id: duplicate-photo-cleaner
+    itemType: workSample
+    title: Duplicate Photo Cleaner
+    organization: WebMinds
+    description:
+      brief: Software user manual.
+    path: /work-samples/duplicate-photo-cleaner
+    parentMenuID: software-user-manuals
+    skillIDs:
+      - software-user-manuals
+    sortOrder: 2
+    status: in-progress
+
+  - id: easy-duplicate-finder
+    itemType: workSample
+    title: Easy Duplicate Finder
+    organization: WebMinds
+    description:
+      brief: Software user manual.
+    path: /work-samples/easy-duplicate-finder
+    parentMenuID: software-user-manuals
+    skillIDs:
+      - software-user-manuals
+    sortOrder: 3
+    status: in-progress
+
+  - id: fastmove
+    itemType: workSample
+    title: FastMove
+    organization: WebMinds
+    description:
+      brief: Software user manual.
+    path: /work-samples/fastmove
+    parentMenuID: software-user-manuals
+    skillIDs:
+      - software-user-manuals
+    sortOrder: 4
+    status: in-progress
+
+  - id: replay-video-capture
+    itemType: workSample
+    title: Replay Video Capture
+    organization: Applian
+    description:
+      brief: Software user manual.
+    path: /work-samples/replay-video-capture
+    parentMenuID: software-user-manuals
+    skillIDs:
+      - software-user-manuals
+    sortOrder: 5
+    status: in-progress

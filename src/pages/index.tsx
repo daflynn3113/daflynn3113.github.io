@@ -6,6 +6,7 @@ import HomepageFeatures from '@site/src/components/HomepageFeatures';
 import styles from './index.module.css';
 
 export default function Home(): ReactNode {
+  
   return (
     <Layout
       title="Technical Writer & Documentation Specialist"
@@ -23,6 +24,7 @@ export default function Home(): ReactNode {
       </header>
 
       <main>
+
         <section className={`container ${styles.aboutSection}`}>
           <h2>About</h2>
 
