@@ -1,6 +1,7 @@
 
 import type {ReactNode} from 'react';
 import {usePluginData} from '@docusaurus/useGlobalData';
+import {useLocation} from '@docusaurus/router';
 import Link from '@docusaurus/Link';
 
 type PortfolioItem = {
@@ -25,9 +26,17 @@ export default function PortfolioNavbarItem(
   _props: Props,
 ): ReactNode {
   const portfolio = usePluginData('portfolio-data') as PortfolioData;
+  const location = useLocation();
 
   const items = portfolio.items.filter(
     (item) => item.status !== 'unavailable',
+  );
+
+  const currentPath =
+    location.pathname.replace(/\/+$/, '') || '/';
+
+  const currentItem = items.find(
+    (item) => item.path?.replace(/\/+$/, '') === currentPath,
   );
 
   const categories = items
@@ -45,10 +54,19 @@ export default function PortfolioNavbarItem(
           )
           .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
 
+        const currentSkill = currentItem?.itemType === 'workSample'
+          ? items.find((item) => item.id === currentItem.parentMenuID)
+          : currentItem;
+
+        const isActive =
+          currentItem?.id === category.id ||
+          currentItem?.parentMenuID === category.id ||
+          currentSkill?.parentMenuID === category.id;
+
         return (
           <div className="portfolioNavItem" key={category.id}>
             <Link
-              className="navbar__link"
+              className={`navbar__link${isActive ? ' navbar__link--active' : ''}`}
               to={category.path ?? '#'}>
               {category.title}
             </Link>

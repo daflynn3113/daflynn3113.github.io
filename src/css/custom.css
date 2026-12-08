@@ -60,6 +60,12 @@ body {
   color: var(--ifm-link-color);
 }
 
+/* Active portfolio category */
+.portfolioNavItem > .navbar__link--active {
+  color: var(--ifm-link-color);
+  font-weight: 600;
+}
+
 .title_f1Hy,
 .pageTitle {
   font-size: 24px !important;
