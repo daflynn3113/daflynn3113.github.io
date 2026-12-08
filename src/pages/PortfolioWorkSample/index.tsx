@@ -52,12 +52,15 @@ export default function PortfolioWorkSample(): ReactNode {
 
         {documents.length > 0 && selectedDocument ? (
           <>
-            <label htmlFor="document-selector">
+            <label
+              htmlFor="document-selector"
+              className="document-selector-label">
               Select manual:
             </label>
 
             <select
               id="document-selector"
+              className="document-selector"
               value={selectedIndex}
               onChange={(event) => {
                 setIsLoading(true);
@@ -110,6 +113,37 @@ export default function PortfolioWorkSample(): ReactNode {
             />
 
             <style>{`
+              .document-selector-label {
+                display: block;
+                margin-bottom: 8px;
+                font-weight: 600;
+              }
+
+              .document-selector {
+                display: block;
+                width: 100%;
+                max-width: 520px;
+                padding: 12px 16px;
+                margin-bottom: 20px;
+                border: 1px solid var(--ifm-color-emphasis-300);
+                border-radius: 8px;
+                background-color: var(--ifm-background-surface-color);
+                color: var(--ifm-font-color-base);
+                font-size: 1rem;
+                cursor: pointer;
+                transition: border-color 0.2s ease, box-shadow 0.2s ease;
+              }
+
+              .document-selector:hover {
+                border-color: var(--ifm-color-primary);
+              }
+
+              .document-selector:focus {
+                outline: none;
+                border-color: var(--ifm-color-primary);
+                box-shadow: 0 0 0 3px var(--ifm-color-primary-lightest);
+              }
+
               @keyframes pdf-spin {
                 to {
                   transform: rotate(360deg);
