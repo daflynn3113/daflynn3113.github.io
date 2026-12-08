@@ -10,7 +10,7 @@ items:
     itemType: skillCategory
     title: Documentation Engineering
     description: Documentation strategies, standards, and maintenance processes.
-    icon: file-cog
+    icon: documentation-engineering
     path: /documentation-engineering
     parentMenuID: null
     sortOrder: 1

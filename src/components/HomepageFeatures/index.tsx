@@ -20,6 +20,12 @@ type PortfolioData = {
 };
 
 const categoryIcons: Record<string, ReactNode> = {
+  'documentation-engineering': (
+    <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+      <rect x="10" y="7" width="44" height="50" rx="5" fill="#eff6ff" stroke="#1d4ed8" strokeWidth="2.5"/>
+      <path d="M21 21H43M21 29H43M21 37H39M21 45H35" stroke="#1d4ed8" strokeWidth="3" strokeLinecap="round"/>
+    </svg>
+  ),
   'user-manuals': (
     <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
       <rect x="10" y="7" width="44" height="50" rx="5" fill="#eff6ff" stroke="#1d4ed8" strokeWidth="2.5"/>
