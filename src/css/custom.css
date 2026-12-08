@@ -51,3 +51,10 @@ body {
   background-repeat: no-repeat;
   background-attachment: fixed;
 }
+
+/* Permanent brand colour */
+.navbar__brand,
+.navbar__brand:hover,
+.navbar__brand:focus {
+  color: var(--ifm-link-color);
+}
