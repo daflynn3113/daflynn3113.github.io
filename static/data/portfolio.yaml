@@ -280,3 +280,39 @@ items:
       - software-user-manuals
     sortOrder: 5
     status: in-progress
+
+    documents:
+      - platform: Windows
+        applicationVersion: "2025"
+        manualVersion: "1.0"
+        format: pdf
+        url: "https://daflynn3113.github.io/files/Applian%20-%20Replay%20Video%20Capture%20v2025%20WinUserManual%20v1.0.pdf"
+        embedUrl: "https://daflynn3113.github.io/files/Applian%20-%20Replay%20Video%20Capture%20v2025%20WinUserManual%20v1.0.pdf"
+
+      - platform: Windows
+        applicationVersion: "2025"
+        manualVersion: "1.1"
+        format: pdf
+        url: "https://daflynn3113.github.io/files/Applian%20-%20Replay%20Video%20Capture%20v2025%20WinUserManual%20v1.1.pdf"
+        embedUrl: "https://daflynn3113.github.io/files/Applian%20-%20Replay%20Video%20Capture%20v2025%20WinUserManual%20v1.1.pdf"
+
+      - platform: Windows
+        applicationVersion: "2025"
+        manualVersion: "1.2"
+        format: pdf
+        url: "https://daflynn3113.github.io/files/Applian%20-%20Replay%20Video%20Capture%20v2025%20WinUserManual%20v1.2.pdf"
+        embedUrl: "https://daflynn3113.github.io/files/Applian%20-%20Replay%20Video%20Capture%20v2025%20WinUserManual%20v1.2.pdf"
+
+      - platform: macOS
+        applicationVersion: "2026"
+        manualVersion: "1.0"
+        format: pdf
+        url: "https://daflynn3113.github.io/files/Applian%20-%20Replay%20Video%20Capture%20v2026%20MacUserManual%20v1.0.pdf"
+        embedUrl: "https://daflynn3113.github.io/files/Applian%20-%20Replay%20Video%20Capture%20v2026%20MacUserManual%20v1.0.pdf"
+
+      - platform: Windows
+        applicationVersion: "2026"
+        manualVersion: "2.0"
+        format: pdf
+        url: "https://daflynn3113.github.io/files/Applian%20-%20Replay%20Video%20Capture%20v2026%20WinUserManual%20v2.0.pdf"
+        embedUrl: "https://daflynn3113.github.io/files/Applian%20-%20Replay%20Video%20Capture%20v2026%20WinUserManual%20v2.0.pdf"
