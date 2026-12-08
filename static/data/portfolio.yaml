@@ -99,7 +99,7 @@ items:
 
 
   # ==========================================
-  # WORK SAMPLES — DOCUMENTATION STRATEGIES
+  # WORK SAMPLES — DOCUMENTATION STRATEGY
   # ==========================================
 
   - id: document-format-style-guide
@@ -119,6 +119,24 @@ items:
         format: pdf
         url: "https://daflynn3113.github.io/files/FRS%20-%20Document%20Format%20%26%20Style%20Guide%20-%20v1.0.pdf"
         embedUrl: "https://daflynn3113.github.io/files/FRS%20-%20Document%20Format%20%26%20Style%20Guide%20-%20v1.0.pdf"
+
+  - id: user-guide-documentation-strategy
+    itemType: workSample
+    title: User Guide Documentation Strategy
+    organization: FRS
+    description:
+      brief: Strategy and guidance for developing user documentation.
+    path: /work-samples/user-guide-documentation-strategy
+    parentMenuID: user-guide-documentation-strategy
+    skillIDs:
+      - user-guide-documentation-strategy
+    sortOrder: 2
+    status: in-progress
+    documents:
+      - manualVersion: "1.0"
+        format: pdf
+        url: "https://daflynn3113.github.io/files/FRS%20-%20User%20Documentation%20Strategy%20-%20v1.0.pdf"
+        embedUrl: "https://daflynn3113.github.io/files/FRS%20-%20User%20Documentation%20Strategy%20-%20v1.0.pdf"
 
   - id: user-guide-maintenance-instruction
     itemType: workSample
