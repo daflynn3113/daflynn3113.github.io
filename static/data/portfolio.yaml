@@ -86,6 +86,40 @@ items:
     sortOrder: 1
     status: in-progress
 
+    repository:
+      owner: daflynn3113
+      name: WebMindsInc
+      branch: main
+
+    documents:
+      - platform: Desktop
+        applicationVersion: "5.0"
+        manualVersion: "1.0"
+        format: pdf
+        url: "https://daflynn3113.github.io/files/WebMinds%20-%20NetOptimizer%20v5.0%20UserManual%20v1.0.pdf"
+        embedUrl: "https://daflynn3113.github.io/files/WebMinds%20-%20NetOptimizer%20v5.0%20UserManual%20v1.0.pdf"
+
+      - platform: Desktop
+        applicationVersion: "6.0"
+        manualVersion: "1.0"
+        format: pdf
+        url: "https://daflynn3113.github.io/files/WebMinds%20-%20NetOptimizer%20v6.0%20UserManual%20v1.0.pdf"
+        embedUrl: "https://daflynn3113.github.io/files/WebMinds%20-%20NetOptimizer%20v6.0%20UserManual%20v1.0.pdf"
+
+      - platform: Desktop
+        applicationVersion: "6.0"
+        manualVersion: "2.0"
+        format: pdf
+        url: "https://daflynn3113.github.io/files/WebMinds%20-%20NetOptimizer%20v6.0%20UserManual%20v2.0.pdf"
+        embedUrl: "https://daflynn3113.github.io/files/WebMinds%20-%20NetOptimizer%20v6.0%20UserManual%20v2.0.pdf"
+
+      - platform: Desktop
+        applicationVersion: "7.0"
+        manualVersion: "3.0"
+        format: pdf
+        url: "https://daflynn3113.github.io/files/WebMinds%20-%20NetOptimizer%20v7.0%20UserManual%20v3.0.pdf"
+        embedUrl: "https://daflynn3113.github.io/files/WebMinds%20-%20NetOptimizer%20v7.0%20UserManual%20v3.0.pdf"
+
   - id: duplicate-photo-cleaner
     itemType: workSample
     title: Duplicate Photo Cleaner
@@ -98,6 +132,54 @@ items:
       - software-user-manuals
     sortOrder: 2
     status: in-progress
+
+    repository:
+      owner: daflynn3113
+      name: WebMindsInc
+      branch: main
+
+    documents:
+      - platform: macOS
+        applicationVersion: "7.0"
+        manualVersion: "1.0"
+        format: pdf
+        url: "https://daflynn3113.github.io/files/WebMinds%20-%20DuplicatePhotoCleaner%20v7.0%20MacUserManual%20v1.0.pdf"
+        embedUrl: "https://daflynn3113.github.io/files/WebMinds%20-%20DuplicatePhotoCleaner%20v7.0%20MacUserManual%20v1.0.pdf"
+
+      - platform: Windows
+        applicationVersion: "7.0"
+        manualVersion: "1.0"
+        format: pdf
+        url: "https://daflynn3113.github.io/files/WebMinds%20-%20DuplicatePhotoCleaner%20v7.0%20WinUserManual%20v1.0.pdf"
+        embedUrl: "https://daflynn3113.github.io/files/WebMinds%20-%20DuplicatePhotoCleaner%20v7.0%20WinUserManual%20v1.0.pdf"
+
+      - platform: macOS
+        applicationVersion: "7.0"
+        manualVersion: "2.0"
+        format: pdf
+        url: "https://daflynn3113.github.io/files/WebMinds%20-%20DuplicatePhotoCleaner%20v7.0%20MacUserManual%20v2.0.pdf"
+        embedUrl: "https://daflynn3113.github.io/files/WebMinds%20-%20DuplicatePhotoCleaner%20v7.0%20MacUserManual%20v2.0.pdf"
+
+      - platform: Windows
+        applicationVersion: "7.0"
+        manualVersion: "2.0"
+        format: pdf
+        url: "https://daflynn3113.github.io/files/WebMinds%20-%20DuplicatePhotoCleaner%20v7.0%20WinUserManual%20v2.0.pdf"
+        embedUrl: "https://daflynn3113.github.io/files/WebMinds%20-%20DuplicatePhotoCleaner%20v7.0%20WinUserManual%20v2.0.pdf"
+
+      - platform: macOS
+        applicationVersion: "7.0"
+        manualVersion: "2.1"
+        format: pdf
+        url: "https://daflynn3113.github.io/files/WebMinds%20-%20DuplicatePhotoCleaner%20v7.0%20MacUserManual%20v2.1.pdf"
+        embedUrl: "https://daflynn3113.github.io/files/WebMinds%20-%20DuplicatePhotoCleaner%20v7.0%20MacUserManual%20v2.1.pdf"
+
+      - platform: Windows
+        applicationVersion: "7.0"
+        manualVersion: "2.1"
+        format: pdf
+        url: "https://daflynn3113.github.io/files/WebMinds%20-%20DuplicatePhotoCleaner%20v7.0%20WinUserManual%20v2.1.pdf"
+        embedUrl: "https://daflynn3113.github.io/files/WebMinds%20-%20DuplicatePhotoCleaner%20v7.0%20WinUserManual%20v2.1.pdf"
 
   - id: easy-duplicate-finder
     itemType: workSample
@@ -165,6 +247,26 @@ items:
       - software-user-manuals
     sortOrder: 4
     status: in-progress
+
+    repository:
+      owner: daflynn3113
+      name: WebMindsInc
+      branch: main
+
+    documents:
+      - platform: Desktop
+        applicationVersion: "1.0"
+        manualVersion: "1.0"
+        format: pdf
+        url: "https://daflynn3113.github.io/files/WebMinds%20-%20FastMove%20v1.0%20UserManual%20v1.0.pdf"
+        embedUrl: "https://daflynn3113.github.io/files/WebMinds%20-%20FastMove%20v1.0%20UserManual%20v1.0.pdf"
+
+      - platform: Desktop
+        applicationVersion: "3.0"
+        manualVersion: "1.0"
+        format: pdf
+        url: "https://daflynn3113.github.io/files/WebMinds%20-%20FastMove%20v3.0%20UserManual%20v1.0.pdf"
+        embedUrl: "https://daflynn3113.github.io/files/WebMinds%20-%20FastMove%20v3.0%20UserManual%20v1.0.pdf"
 
   - id: replay-video-capture
     itemType: workSample
