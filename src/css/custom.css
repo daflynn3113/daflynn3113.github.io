@@ -1,3 +1,4 @@
+
 /**
  * Any CSS included here will be global. The classic template
  * bundles Infima by default. Infima is a CSS framework designed to
@@ -109,4 +110,82 @@ main h2.portfolioSectionTitle {
   margin: 0;
   color: var(--ifm-color-emphasis-700);
   line-height: 1.5;
+}
+
+/* Portfolio navbar layout */
+.portfolioNavItems {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.portfolioNavItem {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-right: 1.25rem;
+}
+
+/* First dropdown: Skills */
+.portfolioNavDropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1000;
+  min-width: 230px;
+  margin: 0;
+  padding: 0.5rem 0;
+  list-style: none;
+  background: var(--ifm-navbar-background-color);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 6px;
+  box-shadow: var(--ifm-global-shadow-md);
+}
+
+.portfolioNavItem:hover > .portfolioNavDropdown,
+.portfolioNavItem:focus-within > .portfolioNavDropdown {
+  display: block;
+}
+
+/* Second dropdown: Work Samples */
+.portfolioNavSubItem {
+  position: relative;
+}
+
+.portfolioNavNestedDropdown {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 100%;
+  z-index: 1001;
+  min-width: 230px;
+  margin: 0;
+  padding: 0.5rem 0;
+  list-style: none;
+  background: var(--ifm-navbar-background-color);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 6px;
+  box-shadow: var(--ifm-global-shadow-md);
+}
+
+.portfolioNavSubItem:hover > .portfolioNavNestedDropdown,
+.portfolioNavSubItem:focus-within > .portfolioNavNestedDropdown {
+  display: block;
+}
+
+/* Dropdown links */
+.portfolioNavDropdown a,
+.portfolioNavNestedDropdown a {
+  display: block;
+  padding: 0.5rem 1rem;
+  color: var(--ifm-navbar-link-color);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.portfolioNavDropdown a:hover,
+.portfolioNavNestedDropdown a:hover {
+  background: var(--ifm-color-emphasis-200);
+  text-decoration: none;
 }
