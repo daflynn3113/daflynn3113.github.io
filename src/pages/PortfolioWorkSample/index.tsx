@@ -68,9 +68,7 @@ export default function PortfolioWorkSample(): ReactNode {
               }}>
               {documents.map((document, index) => (
                 <option key={document.url} value={index}>
-                  {document.platform} — Application v
-                  {document.applicationVersion} — Manual v
-                  {document.manualVersion}
+                    {decodeURIComponent(document.url.split("/").pop() ?? "")}
                 </option>
               ))}
             </select>
