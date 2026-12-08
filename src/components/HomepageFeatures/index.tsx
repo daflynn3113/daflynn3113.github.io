@@ -3,9 +3,11 @@ import type {ReactNode} from 'react';
 import {usePluginData} from '@docusaurus/useGlobalData';
 import Heading from '@theme/Heading';
 import styles from './styles.module.css';
+import Link from '@docusaurus/Link';
 
 type SkillCategory = {
   id: string;
+  itemType: string;
   title: string;
   description: string;
   icon: string;
@@ -52,19 +54,21 @@ function Feature({
   title,
   icon,
   description,
+  path,
 }: {
   title: string;
   icon: ReactNode;
   description: string;
+  path: string;
 }) {
   return (
-    <div className={styles.featureItem}>
+    <Link to={path} className={styles.featureItem}>
       <div className={styles.featureIcon}>{icon}</div>
       <div className={styles.featureContent}>
         <Heading as="h3">{title}</Heading>
         <p>{description}</p>
       </div>
-    </div>
+    </Link>
   );
 }
 
@@ -79,14 +83,15 @@ export default function HomepageFeatures(): ReactNode {
     <section className={styles.features}>
       <div className="container">
         <div className={styles.featureGrid}>
-          {categories.map((category) => (
-            <Feature
-              key={category.id}
-              title={category.title}
-              description={category.description}
-              icon={categoryIcons[category.icon]}
-            />
-          ))}
+        {categories.map((category) => (
+          <Feature
+            key={category.id}
+            title={category.title}
+            description={category.description}
+            icon={categoryIcons[category.icon]}
+            path={category.path}
+          />
+        ))}
         </div>
       </div>
     </section>
