@@ -47,6 +47,7 @@ items:
     sortOrder: 4
     status: available
 
+
   # ==========================================
   # SKILLS
   # ==========================================
@@ -68,6 +69,7 @@ items:
     parentMenuID: user-manuals
     sortOrder: 2
     status: available
+
 
   # ==========================================
   # WORK SAMPLES — SOFTWARE USER MANUALS
@@ -119,6 +121,7 @@ items:
         format: pdf
         url: "https://daflynn3113.github.io/files/WebMinds%20-%20NetOptimizer%20v7.0%20UserManual%20v3.0.pdf"
         embedUrl: "https://daflynn3113.github.io/files/WebMinds%20-%20NetOptimizer%20v7.0%20UserManual%20v3.0.pdf"
+
 
   - id: duplicate-photo-cleaner
     itemType: workSample
@@ -181,6 +184,7 @@ items:
         url: "https://daflynn3113.github.io/files/WebMinds%20-%20DuplicatePhotoCleaner%20v7.0%20WinUserManual%20v2.1.pdf"
         embedUrl: "https://daflynn3113.github.io/files/WebMinds%20-%20DuplicatePhotoCleaner%20v7.0%20WinUserManual%20v2.1.pdf"
 
+
   - id: easy-duplicate-finder
     itemType: workSample
     title: Easy Duplicate Finder
@@ -235,6 +239,7 @@ items:
         url: "https://github.com/daflynn3113/WebMindsInc/blob/main/Easy%20Duplicate%20Finder/WebMinds%20-%20EasyDuplicateFinder%20v8.2%20WinUserManual%20v3.2.pdf"
         embedUrl: "https://daflynn3113.github.io/files/WebMinds%20-%20EasyDuplicateFinder%20v8.2%20WinUserManual%20v3.2.pdf"
 
+
   - id: fastmove
     itemType: workSample
     title: FastMove
@@ -267,6 +272,7 @@ items:
         format: pdf
         url: "https://daflynn3113.github.io/files/WebMinds%20-%20FastMove%20v3.0%20UserManual%20v1.0.pdf"
         embedUrl: "https://daflynn3113.github.io/files/WebMinds%20-%20FastMove%20v3.0%20UserManual%20v1.0.pdf"
+
 
   - id: replay-video-capture
     itemType: workSample
@@ -316,3 +322,55 @@ items:
         format: pdf
         url: "https://daflynn3113.github.io/files/Applian%20-%20Replay%20Video%20Capture%20v2026%20WinUserManual%20v2.0.pdf"
         embedUrl: "https://daflynn3113.github.io/files/Applian%20-%20Replay%20Video%20Capture%20v2026%20WinUserManual%20v2.0.pdf"
+
+
+  # ==========================================
+  # WORK SAMPLES — HARDWARE USER MANUALS
+  # ==========================================
+
+  - id: ae-520-double-breakout
+    itemType: workSample
+    title: AE-520 Double Breakout
+    organization: ASSENT ENGINEERING
+    description:
+      brief: Hardware user manual.
+    path: /work-samples/ae-520-double-breakout
+    parentMenuID: hardware-user-manuals
+    skillIDs:
+      - hardware-user-manuals
+    sortOrder: 1
+    status: in-progress
+
+    documents:
+      - product: AE-520 Double Breakout
+        manualVersion: "1.0"
+        format: pdf
+        url: "https://daflynn3113.github.io/files/AE%20-%20AE-520%20Double%20Breakout%20User%20Manual%20-%20v1.0.pdf"
+        embedUrl: "https://daflynn3113.github.io/files/AE%20-%20AE-520%20Double%20Breakout%20User%20Manual%20-%20v1.0.pdf"
+
+
+  - id: hydraulic-jack-up-base
+    itemType: workSample
+    title: Hydraulic Jack Up Base
+    organization: ASSENT ENGINEERING
+    description:
+      brief: Hardware operation manual.
+    path: /work-samples/hydraulic-jack-up-base
+    parentMenuID: hardware-user-manuals
+    skillIDs:
+      - hardware-user-manuals
+    sortOrder: 2
+    status: in-progress
+
+    documents:
+      - product: Hydraulic Jack Up Base
+        manualVersion: "1.0"
+        format: pdf
+        url: "https://daflynn3113.github.io/files/AE%20-%20Hydraulic%20Jack%20Up%20Base%20Operation%20Manual%20-%20v1.0.pdf"
+        embedUrl: "https://daflynn3113.github.io/files/AE%20-%20Hydraulic%20Jack%20Up%20Base%20Operation%20Manual%20-%20v1.0.pdf"
+
+      - product: Hydraulic Jack Up Base
+        manualVersion: "1.1"
+        format: pdf
+        url: "https://daflynn3113.github.io/files/AE%20-%20Hydraulic%20Jack%20Up%20Base%20Operation%20Manual%20-%20v1.1.pdf"
+        embedUrl: "https://daflynn3113.github.io/files/AE%20-%20Hydraulic%20Jack%20Up%20Base%20Operation%20Manual%20-%20v1.1.pdf"
