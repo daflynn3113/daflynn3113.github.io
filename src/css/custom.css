@@ -29,6 +29,12 @@
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
 
+h1,
+h2,
+h3 {
+  color: var(--ifm-link-color);
+}
+
 .footer {
   padding-top: 0.5rem;
   padding-bottom: 0.5rem;
@@ -36,4 +42,12 @@
 
 .footer__copyright {
   margin: 0;
+}
+
+body {
+  background-image: url('/img/page-background.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
