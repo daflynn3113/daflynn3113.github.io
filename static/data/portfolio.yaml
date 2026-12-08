@@ -122,31 +122,36 @@ items:
         applicationVersion: "8.0"
         manualVersion: "3.0"
         format: pdf
-        url: "https://raw.githubusercontent.com/daflynn3113/WebMindsInc/main/Easy%20Duplicate%20Finder/WebMinds%20-%20EasyDuplicateFinder%20v8.0%20MacUserManual%20v3.0.pdf"
+        url: "https://github.com/daflynn3113/WebMindsInc/blob/main/Easy%20Duplicate%20Finder/WebMinds%20-%20EasyDuplicateFinder%20v8.0%20MacUserManual%20v3.0.pdf"
+        embedUrl: "https://cdn.jsdelivr.net/gh/daflynn3113/WebMindsInc@main/Easy%20Duplicate%20Finder/WebMinds%20-%20EasyDuplicateFinder%20v8.0%20MacUserManual%20v3.0.pdf"
 
       - platform: Windows
         applicationVersion: "8.0"
         manualVersion: "3.0"
         format: pdf
-        url: "https://raw.githubusercontent.com/daflynn3113/WebMindsInc/main/Easy%20Duplicate%20Finder/WebMinds%20-%20EasyDuplicateFinder%20v8.0%20WinUserManual%20v3.0.pdf"
+        url: "https://github.com/daflynn3113/WebMindsInc/blob/main/Easy%20Duplicate%20Finder/WebMinds%20-%20EasyDuplicateFinder%20v8.0%20WinUserManual%20v3.0.pdf"
+        embedUrl: "https://cdn.jsdelivr.net/gh/daflynn3113/WebMindsInc@main/Easy%20Duplicate%20Finder/WebMinds%20-%20EasyDuplicateFinder%20v8.0%20WinUserManual%20v3.0.pdf"
 
       - platform: macOS
         applicationVersion: "8.0"
         manualVersion: "3.1"
         format: pdf
-        url: "https://raw.githubusercontent.com/daflynn3113/WebMindsInc/main/Easy%20Duplicate%20Finder/WebMinds%20-%20EasyDuplicateFinder%20v8.0%20MacUserManual%20v3.1.pdf"
+        url: "https://github.com/daflynn3113/WebMindsInc/blob/main/Easy%20Duplicate%20Finder/WebMinds%20-%20EasyDuplicateFinder%20v8.0%20MacUserManual%20v3.1.pdf"
+        embedUrl: "https://cdn.jsdelivr.net/gh/daflynn3113/WebMindsInc@main/Easy%20Duplicate%20Finder/WebMinds%20-%20EasyDuplicateFinder%20v8.0%20MacUserManual%20v3.1.pdf"
 
       - platform: Windows
         applicationVersion: "8.1"
         manualVersion: "3.1"
         format: pdf
-        url: "https://raw.githubusercontent.com/daflynn3113/WebMindsInc/main/Easy%20Duplicate%20Finder/WebMinds%20-%20EasyDuplicateFinder%20v8.1%20WinUserManual%20v3.1.pdf"
+        url: "https://github.com/daflynn3113/WebMindsInc/blob/main/Easy%20Duplicate%20Finder/WebMinds%20-%20EasyDuplicateFinder%20v8.1%20WinUserManual%20v3.1.pdf"
+        embedUrl: "https://cdn.jsdelivr.net/gh/daflynn3113/WebMindsInc@main/Easy%20Duplicate%20Finder/WebMinds%20-%20EasyDuplicateFinder%20v8.1%20WinUserManual%20v3.1.pdf"
 
       - platform: Windows
         applicationVersion: "8.2"
         manualVersion: "3.2"
         format: pdf
-        url: "https://raw.githubusercontent.com/daflynn3113/WebMindsInc/main/Easy%20Duplicate%20Finder/WebMinds%20-%20EasyDuplicateFinder%20v8.2%20WinUserManual%20v3.2.pdf"
+        url: "https://github.com/daflynn3113/WebMindsInc/blob/main/Easy%20Duplicate%20Finder/WebMinds%20-%20EasyDuplicateFinder%20v8.2%20WinUserManual%20v3.2.pdf"
+        embedUrl: "https://cdn.jsdelivr.net/gh/daflynn3113/WebMindsInc@main/Easy%20Duplicate%20Finder/WebMinds%20-%20EasyDuplicateFinder%20v8.2%20WinUserManual%20v3.2.pdf"
 
   - id: fastmove
     itemType: workSample

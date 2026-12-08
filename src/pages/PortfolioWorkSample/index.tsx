@@ -11,6 +11,7 @@ type PortfolioDocument = {
   manualVersion: string;
   format: string;
   url: string;
+  embedUrl: string;
 };
 
 type PortfolioItem = {
@@ -69,18 +70,9 @@ export default function PortfolioWorkSample(): ReactNode {
               ))}
             </select>
 
-            <p>
-              <a
-                href={`${selectedDocument.url}#pagemode=bookmarks`}
-                target="_blank"
-                rel="noopener noreferrer">
-                Open PDF in a new tab
-              </a>
-            </p>
-
             <iframe
-              key={selectedDocument.url}
-              src={`${selectedDocument.url}#pagemode=bookmarks`}
+              key={selectedDocument.embedUrl}
+              src={`${selectedDocument.embedUrl}#pagemode=outline`}
               title={`${sample?.title} — ${selectedDocument.platform} manual`}
               width="100%"
               height="850"
