@@ -44,6 +44,13 @@ module.exports = function portfolioDataPlugin(context) {
             component: '@site/src/pages/PortfolioSkill/index.tsx',
           });
         }
+
+        if (item.itemType === 'workSample') {
+          actions.addRoute({
+            path: item.path,
+            component: '@site/src/pages/PortfolioWorkSample/index.tsx',
+          });
+        }
       });
     },
   };
