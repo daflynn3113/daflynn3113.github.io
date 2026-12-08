@@ -30,6 +30,7 @@ export default function PortfolioWorkSample(): ReactNode {
   const portfolio = usePluginData('portfolio-data') as PortfolioData;
   const location = useLocation();
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [isLoading, setIsLoading] = useState(true);
 
   const currentPath = location.pathname.replace(/\/$/, '');
 
@@ -58,9 +59,10 @@ export default function PortfolioWorkSample(): ReactNode {
             <select
               id="document-selector"
               value={selectedIndex}
-              onChange={(event) =>
-                setSelectedIndex(Number(event.target.value))
-              }>
+              onChange={(event) => {
+                setIsLoading(true);
+                setSelectedIndex(Number(event.target.value));
+              }}>
               {documents.map((document, index) => (
                 <option key={document.url} value={index}>
                   {document.platform} — Application v
@@ -70,14 +72,50 @@ export default function PortfolioWorkSample(): ReactNode {
               ))}
             </select>
 
+            {isLoading && (
+              <div
+                style={{
+                  height: '850px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '12px',
+                }}>
+                <div
+                  style={{
+                    width: '36px',
+                    height: '36px',
+                    border: '4px solid var(--ifm-color-emphasis-300)',
+                    borderTopColor: 'var(--ifm-color-primary)',
+                    borderRadius: '50%',
+                    animation: 'pdf-spin 1s linear infinite',
+                  }}
+                />
+                <p>Loading manual . . . Please wait.</p>
+              </div>
+            )}
+
             <iframe
               key={selectedDocument.embedUrl}
               src={`${selectedDocument.embedUrl}#pagemode=outline`}
               title={`${sample?.title} — ${selectedDocument.platform} manual`}
               width="100%"
               height="850"
-              style={{border: '1px solid #ccc'}}
+              onLoad={() => setIsLoading(false)}
+              style={{
+                border: '1px solid #ccc',
+                display: isLoading ? 'none' : 'block',
+              }}
             />
+
+            <style>{`
+              @keyframes pdf-spin {
+                to {
+                  transform: rotate(360deg);
+                }
+              }
+            `}</style>
           </>
         ) : (
           <p>Coming soon . . .</p>
