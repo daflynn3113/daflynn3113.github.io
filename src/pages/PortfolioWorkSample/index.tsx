@@ -68,7 +68,7 @@ export default function PortfolioWorkSample(): ReactNode {
               }}>
               {documents.map((document, index) => (
                 <option key={document.url} value={index}>
-                    {decodeURIComponent(document.url.split("/").pop() ?? "")}
+                  {decodeURIComponent(document.url.split('/').pop() ?? '')}
                 </option>
               ))}
             </select>
@@ -99,7 +99,7 @@ export default function PortfolioWorkSample(): ReactNode {
 
             <iframe
               key={selectedDocument.embedUrl}
-              src={`${selectedDocument.embedUrl}#pagemode=outline`}
+              src={`${selectedDocument.embedUrl}#toolbar=0&pagemode=outline`}
               title={`${sample?.title} — ${selectedDocument.platform} manual`}
               width="100%"
               height="850"
