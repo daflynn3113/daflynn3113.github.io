@@ -93,7 +93,7 @@ export default function PortfolioWorkSample(): ReactNode {
                     animation: 'pdf-spin 1s linear infinite',
                   }}
                 />
-                <p>Loading manual . . . Please wait.</p>
+                <p>Loading document . . . Please wait.</p>
               </div>
             )}
 
