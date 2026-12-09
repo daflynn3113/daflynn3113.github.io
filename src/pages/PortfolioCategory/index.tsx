@@ -6,6 +6,12 @@ import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import {useLocation} from '@docusaurus/router';
 
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+  }
+}
+
 type PortfolioItem = {
   id: string;
   itemType: string;
@@ -45,6 +51,13 @@ export default function PortfolioCategory(): ReactNode {
         .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
     : [];
 
+  const trackCvDownload = (position: string) => {
+    window.gtag?.('event', 'cv_download_click', {
+      document_name: 'David A. Flynn CV',
+      button_position: position,
+    });
+  };
+
   return (
     <Layout
       title={category?.title ?? 'Portfolio Category'}
@@ -81,6 +94,18 @@ export default function PortfolioCategory(): ReactNode {
                   </div>
                 )}
 
+                {!isLoading && (
+                  <div style={{marginBottom: '16px'}}>
+                    <a
+                      className="button button--primary"
+                      href={category.documentUrl}
+                      download="David-A-Flynn-CV.pdf"
+                      onClick={() => trackCvDownload('above_iframe')}>
+                      Download CV
+                    </a>
+                  </div>
+                )}
+
                 <iframe
                   src={category.documentUrl}
                   title={`${category.title} PDF`}
@@ -92,6 +117,18 @@ export default function PortfolioCategory(): ReactNode {
                     display: isLoading ? 'none' : 'block',
                   }}
                 />
+
+                {!isLoading && (
+                  <div style={{marginTop: '16px'}}>
+                    <a
+                      className="button button--primary"
+                      href={category.documentUrl}
+                      download="David-A-Flynn-CV.pdf"
+                      onClick={() => trackCvDownload('below_iframe')}>
+                      Download CV
+                    </a>
+                  </div>
+                )}
 
                 <style>{`
                   @keyframes pdf-spin {
