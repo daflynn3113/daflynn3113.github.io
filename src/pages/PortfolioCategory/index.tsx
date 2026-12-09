@@ -82,7 +82,7 @@ export default function PortfolioCategory(): ReactNode {
                 )}
 
                 <iframe
-                  src={`${category.documentUrl}#toolbar=0`}
+                  src={`${category.documentUrl}`}
                   title={`${category.title} PDF`}
                   width="100%"
                   height="850"

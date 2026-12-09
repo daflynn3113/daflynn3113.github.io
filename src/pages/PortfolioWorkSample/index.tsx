@@ -97,18 +97,25 @@ export default function PortfolioWorkSample(): ReactNode {
               </div>
             )}
 
-            <iframe
-              key={selectedDocument.embedUrl}
-              src={`${selectedDocument.embedUrl}#toolbar=0&pagemode=outline`}
-              title={`${sample?.title} — ${selectedDocument.platform} manual`}
-              width="100%"
-              height="850"
-              onLoad={() => setIsLoading(false)}
+            <div
               style={{
-                border: '1px solid #ccc',
-                display: isLoading ? 'none' : 'block',
-              }}
-            />
+                height: '850px',
+                overflow: 'hidden',
+              }}>
+              <iframe
+                key={selectedDocument.embedUrl}
+                src={selectedDocument.embedUrl}
+                title={`${sample?.title} — ${selectedDocument.platform} manual`}
+                width="100%"
+                height="900"
+                onLoad={() => setIsLoading(false)}
+                style={{
+                  border: '1px solid #ccc',
+                  display: isLoading ? 'none' : 'block',
+                  transform: 'translateY(-50px)',
+                }}
+              />
+            </div>
 
             <style>{`
               .document-selector-label {
