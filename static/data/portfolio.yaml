@@ -10,6 +10,7 @@ items:
   - id: documentation-engineering
     itemType: skillCategory
     title: Documentation Engineering
+    navbarTitle: Docs. Engineering
     description: Documentation strategies, standards, and maintenance processes.
     icon: documentation-engineering
     path: /documentation-engineering
@@ -20,6 +21,7 @@ items:
   - id: user-manuals
     itemType: skillCategory
     title: User Manuals
+    navbarTitle: User Manuals
     description: Professional software and hardware documentation, including Windows and macOS application manuals.
     icon: user-manuals
     path: /user-manuals
@@ -30,6 +32,7 @@ items:
   - id: api-documentation
     itemType: skillCategory
     title: API Documentation
+    navbarTitle: API Documentation
     description: OpenAPI specifications, endpoint descriptions, request and response examples, and mock-server workflows.
     icon: api-documentation
     path: /api-documentation
@@ -40,6 +43,7 @@ items:
   - id: docs-as-code
     itemType: skillCategory
     title: Docs-as-Code
+    navbarTitle: Docs-as-Code
     description: Markdown, Docusaurus, Git, GitHub, and documentation engineering workflows.
     icon: docs-as-code
     path: /docs-as-code
@@ -50,6 +54,7 @@ items:
   - id: ai-documentation
     itemType: skillCategory
     title: AI Documentation
+    navbarTitle: AI Docs.
     description: AI-ready documentation, AI-assisted workflows, and documentation engineering.
     icon: ai-documentation
     path: /ai-documentation
@@ -60,6 +65,7 @@ items:
   - id: software-engineering-documentation
     itemType: skillCategory
     title: Software Engineering Documentation
+    navbarTitle: Software Engineering Docs.
     description: Business requirements, software specifications, architecture, and software process and quality documentation.
     icon: documentation-engineering
     path: /software-engineering-documentation
@@ -75,6 +81,7 @@ items:
   - id: user-guide-documentation-strategy
     itemType: skill
     title: User Guide Documentation Strategy
+    navbarTitle: User Guide Documentation Strategy
     description: Standards and guidelines for creating consistent user documentation.
     path: /skills/user-guide-documentation-strategy
     parentMenuID: documentation-engineering
@@ -84,6 +91,7 @@ items:
   - id: user-guide-maintenance-strategy
     itemType: skill
     title: User Guide Maintenance Strategy
+    navbarTitle: User Guide Maintenance Strategy
     description: Procedures for reviewing, updating, and maintaining user documentation.
     path: /skills/user-guide-maintenance-strategy
     parentMenuID: documentation-engineering
@@ -93,6 +101,7 @@ items:
   - id: software-user-manuals
     itemType: skill
     title: Software User Manuals
+    navbarTitle: Software User Manuals
     description: User documentation for Windows and macOS applications.
     path: /skills/software-user-manuals
     parentMenuID: user-manuals
@@ -102,6 +111,7 @@ items:
   - id: hardware-user-manuals
     itemType: skill
     title: Hardware User Manuals
+    navbarTitle: Hardware User Manuals
     description: User documentation for hardware products.
     path: /skills/hardware-user-manuals
     parentMenuID: user-manuals
@@ -111,6 +121,7 @@ items:
   - id: business-requirements-specifications
     itemType: skill
     title: Business Requirements & Software Specifications
+    navbarTitle: Business Requirements & Software Specifications
     description: Business requirements and software requirements documentation.
     path: /skills/business-requirements-specifications
     parentMenuID: software-engineering-documentation
@@ -120,6 +131,7 @@ items:
   - id: software-architecture-documentation
     itemType: skill
     title: Software Architecture Documentation
+    navbarTitle: Software Architecture Documentation
     description: Application and infrastructure architecture documentation.
     path: /skills/software-architecture-documentation
     parentMenuID: software-engineering-documentation
@@ -129,6 +141,7 @@ items:
   - id: software-process-quality-documentation
     itemType: skill
     title: Software Process & Quality Assurance
+    navbarTitle: Software Process & Quality Assurance
     description: Software process flows, risk management, project lifecycle, and quality documentation.
     path: /skills/software-process-quality-documentation
     parentMenuID: software-engineering-documentation
@@ -143,6 +156,7 @@ items:
   - id: document-format-style-guide
     itemType: workSample
     title: Document Format & Style Guide
+    navbarTitle: Document Format & Style Guide
     organization: FRS
     description:
       brief: Document formatting and style guide.
@@ -161,6 +175,7 @@ items:
   - id: user-guide-documentation-strategy
     itemType: workSample
     title: User Guide Documentation Strategy
+    navbarTitle: User Guide Documentation Strategy
     organization: FRS
     description:
       brief: Strategy and guidance for developing user documentation.
@@ -179,6 +194,7 @@ items:
   - id: user-guide-maintenance-instruction
     itemType: workSample
     title: User Guide Maintenance Instruction Document
+    navbarTitle: User Guide Maintenance Instruction Document
     organization: FRS
     description:
       brief: User guide maintenance instructions.
@@ -202,6 +218,7 @@ items:
   - id: business-requirements-specifications-sample
     itemType: workSample
     title: Business Requirements & Software Specifications
+    navbarTitle: Business Requirements & Software Specifications
     organization: Annik Systems
     description:
       brief: Business requirements and software requirements specifications.
@@ -224,6 +241,7 @@ items:
   - id: software-architecture-documentation-sample
     itemType: workSample
     title: Software Architecture Documentation
+    navbarTitle: Software Architecture Documentation
     organization: Annik Systems
     description:
       brief: Application and infrastructure architecture documents.
@@ -254,6 +272,7 @@ items:
   - id: software-process-quality-documentation-sample
     itemType: workSample
     title: Software Process & Quality Assurance Documentation
+    navbarTitle: Software Process & Quality Assurance Documentation
     organization: Annik Systems
     description:
       brief: Software process flows, risk management, project lifecycle, and quality documentation.
@@ -289,6 +308,7 @@ items:
   - id: netoptimizer
     itemType: workSample
     title: NetOptimizer
+    navbarTitle: NetOptimizer
     organization: WebMinds
     description:
       brief: Software user manual.
@@ -331,6 +351,7 @@ items:
   - id: duplicate-photo-cleaner
     itemType: workSample
     title: Duplicate Photo Cleaner
+    navbarTitle: Duplicate Photo Cleaner
     organization: WebMinds
     description:
       brief: Software user manual.
@@ -385,6 +406,7 @@ items:
   - id: easy-duplicate-finder
     itemType: workSample
     title: Easy Duplicate Finder
+    navbarTitle: Easy Duplicate Finder
     organization: WebMinds
     description:
       brief: Software user manual.
@@ -433,6 +455,7 @@ items:
   - id: fastmove
     itemType: workSample
     title: FastMove
+    navbarTitle: FastMove
     organization: WebMinds
     description:
       brief: Software user manual.
@@ -463,6 +486,7 @@ items:
   - id: replay-video-capture
     itemType: workSample
     title: Replay Video Capture
+    navbarTitle: Replay Video Capture
     organization: Applian
     description:
       brief: Software user manual.
@@ -512,6 +536,7 @@ items:
   - id: ae-520-double-breakout
     itemType: workSample
     title: AE-520 Double Breakout
+    navbarTitle: AE-520 Double Breakout
     organization: ASSENT ENGINEERING
     description:
       brief: Hardware user manual.
@@ -531,6 +556,7 @@ items:
   - id: hydraulic-jack-up-base
     itemType: workSample
     title: Hydraulic Jack Up Base
+    navbarTitle: Hydraulic Jack Up Base
     organization: ASSENT ENGINEERING
     description:
       brief: Hardware operation manual.
