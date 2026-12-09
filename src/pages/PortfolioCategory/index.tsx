@@ -1,5 +1,6 @@
 
 import type {ReactNode} from 'react';
+import {useState} from 'react';
 import {usePluginData} from '@docusaurus/useGlobalData';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
@@ -10,6 +11,7 @@ type PortfolioItem = {
   itemType: string;
   title: string;
   description?: string;
+  documentUrl?: string;
   path?: string;
   parentMenuID?: string | null;
   sortOrder?: number;
@@ -22,6 +24,7 @@ type PortfolioData = {
 export default function PortfolioCategory(): ReactNode {
   const portfolio = usePluginData('portfolio-data') as PortfolioData;
   const location = useLocation();
+  const [isLoading, setIsLoading] = useState(true);
 
   const currentPath =
     location.pathname.replace(/\/+$/, '') || '/';
@@ -52,22 +55,71 @@ export default function PortfolioCategory(): ReactNode {
             <h1 className="pageTitle">{category.title}</h1>
             <p>{category.description}</p>
 
-            <h2 className="portfolioSectionTitle" >Skills</h2>
+            {category.documentUrl ? (
+              <>
+                {isLoading && (
+                  <div
+                    style={{
+                      height: '850px',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '12px',
+                    }}>
+                    <div
+                      style={{
+                        width: '36px',
+                        height: '36px',
+                        border: '4px solid var(--ifm-color-emphasis-300)',
+                        borderTopColor: 'var(--ifm-color-primary)',
+                        borderRadius: '50%',
+                        animation: 'pdf-spin 1s linear infinite',
+                      }}
+                    />
+                    <p>Loading document . . . Please wait.</p>
+                  </div>
+                )}
 
-            {skills.length > 0 ? (
-              <div className="portfolioCardGrid">
-                {skills.map((skill) => (
-                  <Link
-                    className="portfolioCard"
-                    to={skill.path ?? '#' }
-                    key={skill.id}>
-                    <h3>{skill.title}</h3>
-                    {skill.description && <p>{skill.description}</p>}
-                  </Link>
-                ))}
-              </div>
+                <iframe
+                  src={category.documentUrl}
+                  title={`${category.title} PDF`}
+                  width="100%"
+                  height="850"
+                  onLoad={() => setIsLoading(false)}
+                  style={{
+                    border: '1px solid #ccc',
+                    display: isLoading ? 'none' : 'block',
+                  }}
+                />
+
+                <style>{`
+                  @keyframes pdf-spin {
+                    to {
+                      transform: rotate(360deg);
+                    }
+                  }
+                `}</style>
+              </>
             ) : (
-              <p>Skills will be added here.</p>
+              <>
+                <h2 className="portfolioSectionTitle">Skills</h2>
+                {skills.length > 0 ? (
+                  <div className="portfolioCardGrid">
+                    {skills.map((skill) => (
+                      <Link
+                        className="portfolioCard"
+                        to={skill.path ?? '#'}
+                        key={skill.id}>
+                        <h3>{skill.title}</h3>
+                        {skill.description && <p>{skill.description}</p>}
+                      </Link>
+                    ))}
+                  </div>
+                ) : (
+                  <p>Skills will be added here.</p>
+                )}
+              </>
             )}
           </>
         ) : (

@@ -73,6 +73,18 @@ items:
     sortOrder: 6
     status: available
 
+  - id: my-cv
+    itemType: skillCategory
+    title: My Curriculum Vitae (CV)
+    navbarTitle: My CV
+    description: Here is my Curriculum Vitae (CV). It includes my professional experience, education, skills, and achievements.
+    icon: documentation-engineering
+    path: /my-cv
+    parentMenuID: null
+    sortOrder: 7
+    status: available
+    documentUrl: /files/My-CV.pdf
+
 
   # ==========================================
   # SKILLS
