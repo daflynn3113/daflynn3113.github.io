@@ -186,6 +186,12 @@ export default function PortfolioWorkSample(): ReactNode {
                   transform: 'translateY(-50px)',
                 }}
               />
+
+              {/* PDF loading-style progress bar */}
+              <div className="pdf-scanner" aria-hidden="true">
+                <span className="pdf-scanner-progress" />
+              </div>
+
             </div>
 
             <style>{`
@@ -223,6 +229,37 @@ export default function PortfolioWorkSample(): ReactNode {
               @keyframes pdf-spin {
                 to {
                   transform: rotate(360deg);
+                }
+              }
+
+              /* YouTube-style loading progress */
+              .pdf-scanner {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 7px;
+                z-index: 20;
+                overflow: hidden;
+                pointer-events: none;
+              }
+
+              .pdf-scanner-progress {
+                display: block;
+                width: 100%;
+                height: 100%;
+                background: #ff0000;
+                transform: scaleX(0);
+                transform-origin: left center;
+                animation: pdf-progress 3s ease-in-out forwards;
+              }
+
+              @keyframes pdf-progress {
+                from {
+                  transform: scaleX(0);
+                }
+                to {
+                  transform: scaleX(1);
                 }
               }
             `}</style>
