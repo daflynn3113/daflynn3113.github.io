@@ -45,7 +45,7 @@ export default function PortfolioNavbarItem(
     .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
 
   return (
-    <div className="navbar__items navbar__items--left portfolioNavItems">
+    <div className="portfolioNavItems">
       {categories.map((category) => {
         const skills = items
           .filter(
