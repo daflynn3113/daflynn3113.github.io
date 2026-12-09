@@ -29,8 +29,10 @@ type PortfolioData = {
 export default function PortfolioWorkSample(): ReactNode {
   const portfolio = usePluginData('portfolio-data') as PortfolioData;
   const location = useLocation();
+
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
+  const [zoom, setZoom] = useState(100);
 
   const currentPath = location.pathname.replace(/\/$/, '');
 
@@ -64,6 +66,7 @@ export default function PortfolioWorkSample(): ReactNode {
               value={selectedIndex}
               onChange={(event) => {
                 setIsLoading(true);
+                setZoom(100);
                 setSelectedIndex(Number(event.target.value));
               }}>
               {documents.map((document, index) => (
@@ -101,10 +104,78 @@ export default function PortfolioWorkSample(): ReactNode {
               style={{
                 height: '850px',
                 overflow: 'hidden',
+                position: 'relative',
               }}>
+
+              {/* Floating PDF zoom controls */}
+              <div
+                style={{
+                  position: 'absolute',
+                  top: '12px',
+                  right: '12px',
+                  zIndex: 10,
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  padding: '6px 10px',
+                  border: '1px solid var(--ifm-color-emphasis-300)',
+                  borderRadius: '8px',
+                  background: 'var(--ifm-background-surface-color)',
+                  color: 'var(--ifm-font-color-base)',
+                }}>
+
+                <button
+                  type="button"
+                  aria-label="Zoom out"
+                  disabled={zoom <= 50}
+                  onClick={() => setZoom((z) => Math.max(50, z - 10))}
+                  style={{
+                    border: 'none',
+                    background: 'transparent',
+                    color: 'inherit',
+                    fontSize: '20px',
+                    cursor: zoom <= 50 ? 'default' : 'pointer',
+                    opacity: zoom <= 50 ? 0.4 : 1,
+                  }}>
+                  −
+                </button>
+
+                <button
+                  type="button"
+                  aria-label="Reset zoom"
+                  onClick={() => setZoom(100)}
+                  style={{
+                    border: 'none',
+                    background: 'transparent',
+                    color: 'inherit',
+                    cursor: 'pointer',
+                    fontSize: '13px',
+                    fontWeight: 600,
+                  }}>
+                  {zoom}%
+                </button>
+
+                <button
+                  type="button"
+                  aria-label="Zoom in"
+                  disabled={zoom >= 200}
+                  onClick={() => setZoom((z) => Math.min(200, z + 10))}
+                  style={{
+                    border: 'none',
+                    background: 'transparent',
+                    color: 'inherit',
+                    fontSize: '20px',
+                    cursor: zoom >= 200 ? 'default' : 'pointer',
+                    opacity: zoom >= 200 ? 0.4 : 1,
+                  }}>
+                  +
+                </button>
+              </div>
+
+              {/* PDF viewer */}
               <iframe
-                key={selectedDocument.embedUrl}
-                src={selectedDocument.embedUrl}
+                key={`${selectedDocument.embedUrl}-${zoom}`}
+                src={`${selectedDocument.embedUrl}#zoom=${zoom}`}
                 title={`${sample?.title} — ${selectedDocument.platform} manual`}
                 width="100%"
                 height="900"
