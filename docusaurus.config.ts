@@ -47,6 +47,10 @@ const config: Config = {
         theme: {
           customCss: './src/css/custom.css',
         },
+        gtag: {
+          trackingID: 'G-17JT4EG9GB',
+          anonymizeIP: true,
+        },
       } satisfies Preset.Options,
     ],
   ],
