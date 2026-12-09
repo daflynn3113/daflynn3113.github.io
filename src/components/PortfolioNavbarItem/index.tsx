@@ -8,6 +8,7 @@ type PortfolioItem = {
   id: string;
   itemType: string;
   title: string;
+  navbarTitle: string;
   path?: string;
   parentMenuID?: string | null;
   sortOrder?: number;
@@ -68,7 +69,7 @@ export default function PortfolioNavbarItem(
             <Link
               className={`navbar__link${isActive ? ' navbar__link--active' : ''}`}
               to={category.path ?? '#'}>
-              {category.title}
+              {category.navbarTitle}
             </Link>
 
             {skills.length > 0 && (
@@ -88,7 +89,7 @@ export default function PortfolioNavbarItem(
                   return (
                     <li className="portfolioNavSubItem" key={skill.id}>
                       <Link to={skill.path ?? '#'}>
-                        {skill.title}
+                        {skill.navbarTitle}
                       </Link>
 
                       {samples.length > 0 && (
@@ -96,7 +97,7 @@ export default function PortfolioNavbarItem(
                           {samples.map((sample) => (
                             <li key={sample.id}>
                               <Link to={sample.path ?? '#'}>
-                                {sample.title}
+                                {sample.navbarTitle}
                               </Link>
                             </li>
                           ))}
