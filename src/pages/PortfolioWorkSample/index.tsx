@@ -55,7 +55,7 @@ export default function PortfolioWorkSample(): ReactNode {
             <label
               htmlFor="document-selector"
               className="document-selector-label">
-              Select manual:
+              Select document:
             </label>
 
             <select
