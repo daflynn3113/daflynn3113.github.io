@@ -1,6 +1,6 @@
 
 import type {ReactNode} from 'react';
-import {useState} from 'react';
+import {useState, useEffect} from 'react';
 import {usePluginData} from '@docusaurus/useGlobalData';
 import {useLocation} from '@docusaurus/router';
 import Layout from '@theme/Layout';
@@ -26,6 +26,8 @@ type PortfolioData = {
   items: PortfolioItem[];
 };
 
+type PdfStatus = 'checking' | 'ready' | 'error';
+
 export default function PortfolioWorkSample(): ReactNode {
   const portfolio = usePluginData('portfolio-data') as PortfolioData;
   const location = useLocation();
@@ -33,6 +35,8 @@ export default function PortfolioWorkSample(): ReactNode {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [zoom, setZoom] = useState(100);
+  const [pdfStatus, setPdfStatus] = useState<PdfStatus>('checking');
+  const [retryCount, setRetryCount] = useState(0);
 
   const currentPath = location.pathname.replace(/\/$/, '');
 
@@ -44,6 +48,43 @@ export default function PortfolioWorkSample(): ReactNode {
 
   const documents = sample?.documents ?? [];
   const selectedDocument = documents[selectedIndex];
+
+  useEffect(() => {
+    if (!selectedDocument?.url) {
+      return;
+    }
+
+    let cancelled = false;
+
+    fetch(selectedDocument.url, {
+      method: 'HEAD',
+      cache: 'no-store',
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`Server returned HTTP ${response.status}.`);
+        }
+
+        if (!cancelled) {
+          setPdfStatus('ready');
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setPdfStatus('error');
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedDocument?.url, retryCount]);
+
+  const retryPdf = () => {
+    setIsLoading(true);
+    setPdfStatus('checking');
+    setRetryCount((count) => count + 1);
+  };
 
   return (
     <Layout
@@ -66,6 +107,7 @@ export default function PortfolioWorkSample(): ReactNode {
               value={selectedIndex}
               onChange={(event) => {
                 setIsLoading(true);
+                setPdfStatus('checking');
                 setZoom(100);
                 setSelectedIndex(Number(event.target.value));
               }}>
@@ -76,7 +118,7 @@ export default function PortfolioWorkSample(): ReactNode {
               ))}
             </select>
 
-            {isLoading && (
+            {pdfStatus === 'checking' && (
               <div
                 style={{
                   height: '850px',
@@ -96,103 +138,160 @@ export default function PortfolioWorkSample(): ReactNode {
                     animation: 'pdf-spin 1s linear infinite',
                   }}
                 />
-                <p>Loading document . . . Please wait.</p>
+                <p>Checking document availability . . .</p>
               </div>
             )}
 
-            <div
-              style={{
-                height: '850px',
-                overflow: 'hidden',
-                position: 'relative',
-              }}>
-
-              {/* Floating PDF zoom controls */}
+            {pdfStatus === 'error' && (
               <div
                 style={{
-                  position: 'absolute',
-                  top: '12px',
-                  right: '12px',
-                  zIndex: 10,
+                  minHeight: '300px',
                   display: 'flex',
+                  flexDirection: 'column',
                   alignItems: 'center',
-                  gap: '8px',
-                  padding: '6px 10px',
+                  justifyContent: 'center',
+                  gap: '12px',
+                  padding: '2rem',
                   border: '1px solid var(--ifm-color-emphasis-300)',
                   borderRadius: '8px',
-                  background: 'var(--ifm-background-surface-color)',
-                  color: 'var(--ifm-font-color-base)',
+                  textAlign: 'center',
                 }}>
+                <h2>Document Unavailable</h2>
+
+                <p>
+                  Sorry, this PDF could not be loaded.
+                  Please check your connection and try again.
+                </p>
 
                 <button
                   type="button"
-                  aria-label="Zoom out"
-                  disabled={zoom <= 50}
-                  onClick={() => setZoom((z) => Math.max(50, z - 10))}
-                  style={{
-                    border: 'none',
-                    background: 'transparent',
-                    color: 'inherit',
-                    fontSize: '20px',
-                    cursor: zoom <= 50 ? 'default' : 'pointer',
-                    opacity: zoom <= 50 ? 0.4 : 1,
-                  }}>
-                  −
-                </button>
-
-                <button
-                  type="button"
-                  aria-label="Reset zoom"
-                  onClick={() => setZoom(100)}
-                  style={{
-                    border: 'none',
-                    background: 'transparent',
-                    color: 'inherit',
-                    cursor: 'pointer',
-                    fontSize: '13px',
-                    fontWeight: 600,
-                  }}>
-                  {zoom}%
-                </button>
-
-                <button
-                  type="button"
-                  aria-label="Zoom in"
-                  disabled={zoom >= 200}
-                  onClick={() => setZoom((z) => Math.min(200, z + 10))}
-                  style={{
-                    border: 'none',
-                    background: 'transparent',
-                    color: 'inherit',
-                    fontSize: '20px',
-                    cursor: zoom >= 200 ? 'default' : 'pointer',
-                    opacity: zoom >= 200 ? 0.4 : 1,
-                  }}>
-                  +
+                  className="button button--primary"
+                  onClick={retryPdf}>
+                  Retry
                 </button>
               </div>
+            )}
 
-              {/* PDF viewer */}
-              <iframe
-                key={`${selectedDocument.embedUrl}-${zoom}`}
-                src={`${selectedDocument.embedUrl}#zoom=${zoom}`}
-                title={`${sample?.title} — ${selectedDocument.platform} manual`}
-                width="100%"
-                height="900"
-                onLoad={() => setIsLoading(false)}
-                style={{
-                  border: '1px solid #ccc',
-                  display: isLoading ? 'none' : 'block',
-                  transform: 'translateY(-50px)',
-                }}
-              />
+            {pdfStatus === 'ready' && (
+              <>
+                {isLoading && (
+                  <div
+                    style={{
+                      height: '850px',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '12px',
+                    }}>
+                    <div
+                      style={{
+                        width: '36px',
+                        height: '36px',
+                        border: '4px solid var(--ifm-color-emphasis-300)',
+                        borderTopColor: 'var(--ifm-color-primary)',
+                        borderRadius: '50%',
+                        animation: 'pdf-spin 1s linear infinite',
+                      }}
+                    />
+                    <p>Loading document . . . Please wait.</p>
+                  </div>
+                )}
 
-              {/* PDF loading-style progress bar */}
-              <div className="pdf-scanner" aria-hidden="true">
-                <span className="pdf-scanner-progress" />
-              </div>
+                <div
+                  style={{
+                    height: '850px',
+                    overflow: 'hidden',
+                    position: 'relative',
+                  }}>
 
-            </div>
+                  {/* Floating PDF zoom controls */}
+                  <div
+                    style={{
+                      position: 'absolute',
+                      top: '12px',
+                      right: '12px',
+                      zIndex: 10,
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                      padding: '6px 10px',
+                      border: '1px solid var(--ifm-color-emphasis-300)',
+                      borderRadius: '8px',
+                      background: 'var(--ifm-background-surface-color)',
+                      color: 'var(--ifm-font-color-base)',
+                    }}>
+
+                    <button
+                      type="button"
+                      aria-label="Zoom out"
+                      disabled={zoom <= 50}
+                      onClick={() => setZoom((z) => Math.max(50, z - 10))}
+                      style={{
+                        border: 'none',
+                        background: 'transparent',
+                        color: 'inherit',
+                        fontSize: '20px',
+                        cursor: zoom <= 50 ? 'default' : 'pointer',
+                        opacity: zoom <= 50 ? 0.4 : 1,
+                      }}>
+                      −
+                    </button>
+
+                    <button
+                      type="button"
+                      aria-label="Reset zoom"
+                      onClick={() => setZoom(100)}
+                      style={{
+                        border: 'none',
+                        background: 'transparent',
+                        color: 'inherit',
+                        cursor: 'pointer',
+                        fontSize: '13px',
+                        fontWeight: 600,
+                      }}>
+                      {zoom}%
+                    </button>
+
+                    <button
+                      type="button"
+                      aria-label="Zoom in"
+                      disabled={zoom >= 200}
+                      onClick={() => setZoom((z) => Math.min(200, z + 10))}
+                      style={{
+                        border: 'none',
+                        background: 'transparent',
+                        color: 'inherit',
+                        fontSize: '20px',
+                        cursor: zoom >= 200 ? 'default' : 'pointer',
+                        opacity: zoom >= 200 ? 0.4 : 1,
+                      }}>
+                      +
+                    </button>
+                  </div>
+
+                  {/* PDF viewer */}
+                  <iframe
+                    key={`${selectedDocument.embedUrl}-${zoom}-${retryCount}`}
+                    src={`${selectedDocument.embedUrl}#zoom=${zoom}`}
+                    title={`${sample?.title} — ${selectedDocument.platform} manual`}
+                    width="100%"
+                    height="900"
+                    onLoad={() => setIsLoading(false)}
+                    style={{
+                      border: '1px solid #ccc',
+                      display: isLoading ? 'none' : 'block',
+                      transform: 'translateY(-50px)',
+                    }}
+                  />
+
+                  {/* PDF loading-style progress bar */}
+                  <div className="pdf-scanner" aria-hidden="true">
+                    <span className="pdf-scanner-progress" />
+                  </div>
+                </div>
+              </>
+            )}
 
             <style>{`
               .document-selector-label {
