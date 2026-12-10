@@ -1,4 +1,3 @@
-```yaml
 schemaVersion: 1
 
 items:
@@ -73,6 +72,17 @@ items:
     sortOrder: 6
     status: available
 
+  - id: my-cv
+    itemType: skillCategory
+    title: My Curriculum Vitae (CV)
+    navbarTitle: My CV
+    description: Here is my Curriculum Vitae (CV). It includes my professional experience, education, skills, and achievements.
+    icon: documentation-engineering
+    path: /my-cv
+    parentMenuID: null
+    sortOrder: 7
+    status: available
+    documentUrl: /files/My-CV.pdf
 
   # ==========================================
   # SKILLS
@@ -577,4 +587,3 @@ items:
         format: pdf
         url: "/files/AE%20-%20Hydraulic%20Jack%20Up%20Base%20Operation%20Manual%20-%20v1.1.pdf"
         embedUrl: "/files/AE%20-%20Hydraulic%20Jack%20Up%20Base%20Operation%20Manual%20-%20v1.1.pdf"
-``
