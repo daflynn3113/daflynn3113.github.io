@@ -1,6 +1,6 @@
 
+import React, {useState, useEffect} from 'react';
 import type {ReactNode} from 'react';
-import {useState, useEffect} from 'react';
 import {usePluginData} from '@docusaurus/useGlobalData';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
