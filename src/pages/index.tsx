@@ -24,6 +24,7 @@ export default function Home(): ReactNode {
       </header>
 
       <main>
+        <HomepageFeatures />
 
         <section className={`container ${styles.aboutSection}`}>
           <h2>About</h2>
@@ -43,8 +44,6 @@ export default function Home(): ReactNode {
             and practical experiments.
           </p>
         </section>
-
-        <HomepageFeatures />
 
         <section className={`container ${styles.closingSection}`}>
           <h2>Making complex things easier to understand.</h2>

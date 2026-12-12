@@ -37,7 +37,7 @@ h3 {
 }
 
 .footer {
-  padding-top: 0.5rem;
+  padding-top: 0;
   padding-bottom: 0.5rem;
 }
 
@@ -47,7 +47,7 @@ h3 {
 
 body {
   background-image: url('/img/page-background.jpg');
-  background-size: cover;
+  background-size: auto;
   background-position: center;
   background-repeat: no-repeat;
   background-attachment: fixed;
@@ -173,6 +173,11 @@ main h2.portfolioSectionTitle {
   border: 1px solid var(--ifm-color-emphasis-300);
   border-radius: 6px;
   box-shadow: var(--ifm-global-shadow-md);
+}
+
+.portfolioNavItem:nth-last-child(-n + 2) .portfolioNavNestedDropdown {
+  right: 100%;
+  left: auto;
 }
 
 .portfolioNavSubItem:hover > .portfolioNavNestedDropdown,

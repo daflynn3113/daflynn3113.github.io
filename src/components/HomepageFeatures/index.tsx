@@ -1,4 +1,5 @@
 
+import {useEffect, useRef} from 'react';
 import type {ReactNode} from 'react';
 import {usePluginData} from '@docusaurus/useGlobalData';
 import Heading from '@theme/Heading';
@@ -61,14 +62,20 @@ function Feature({
   icon,
   description,
   path,
+  isClone = false,
 }: {
   title: string;
   icon: ReactNode;
   description: string;
   path: string;
+  isClone?: boolean;
 }) {
   return (
-    <Link to={path} className={styles.featureItem}>
+    <Link
+      to={path}
+      className={styles.featureItem}
+      aria-hidden={isClone || undefined}
+      tabIndex={isClone ? -1 : undefined}>
       <div className={styles.featureIcon}>{icon}</div>
       <div className={styles.featureContent}>
         <Heading as="h3">{title}</Heading>
@@ -80,24 +87,187 @@ function Feature({
 
 export default function HomepageFeatures(): ReactNode {
   const portfolio = usePluginData('portfolio-data') as PortfolioData;
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const isHovered = useRef(false);
+  const isFocused = useRef(false);
+  const isTouching = useRef(false);
+  const loopWidth = useRef(0);
 
   const categories = portfolio.items
     .filter((item) => item.itemType === 'skillCategory')
     .sort((a, b) => a.sortOrder - b.sortOrder);
 
+  const scrollBySlide = (direction: -1 | 1) => {
+    const carousel = carouselRef.current;
+    const firstSlide = carousel?.firstElementChild;
+
+    if (!carousel || !(firstSlide instanceof HTMLElement)) {
+      return;
+    }
+
+    const gap = Number.parseFloat(getComputedStyle(carousel).columnGap) || 0;
+    const slideWidth = firstSlide.getBoundingClientRect().width + gap;
+
+    if (direction < 0 && carousel.scrollLeft <= 1) {
+      carousel.scrollLeft = loopWidth.current;
+    }
+
+    carousel.scrollBy({left: direction * slideWidth, behavior: 'smooth'});
+  };
+
+  const finishTouch = () => {
+    isTouching.current = false;
+    const carousel = carouselRef.current;
+
+    if (carousel && carousel.scrollLeft <= 1) {
+      carousel.scrollLeft = loopWidth.current;
+    }
+  };
+
+  useEffect(() => {
+    const carousel = carouselRef.current;
+
+    if (!carousel || categories.length < 2) {
+      return;
+    }
+
+    const firstSlide = carousel.children.item(0);
+    const firstClone = carousel.children.item(categories.length);
+
+    const measureLoop = () => {
+      if (
+        firstSlide instanceof HTMLElement &&
+        firstClone instanceof HTMLElement
+      ) {
+        loopWidth.current = firstClone.offsetLeft - firstSlide.offsetLeft;
+      }
+    };
+
+    measureLoop();
+    window.addEventListener('resize', measureLoop);
+
+    let lastTimestamp = 0;
+    let animationFrame = 0;
+
+    const animate = (timestamp: number) => {
+      const elapsed = lastTimestamp
+        ? Math.min(timestamp - lastTimestamp, 50)
+        : 0;
+      lastTimestamp = timestamp;
+
+      const width = loopWidth.current;
+      if (width > 0 && !isTouching.current) {
+        if (carousel.scrollLeft >= width) {
+          carousel.scrollLeft -= width;
+        } else if (carousel.scrollLeft < 0) {
+          carousel.scrollLeft += width;
+        }
+
+        if (
+          !document.hidden &&
+          !isHovered.current &&
+          !isFocused.current
+        ) {
+          carousel.scrollLeft += elapsed * 30 / 1000;
+        }
+      }
+
+      animationFrame = window.requestAnimationFrame(animate);
+    };
+
+    animationFrame = window.requestAnimationFrame(animate);
+
+    return () => {
+      window.cancelAnimationFrame(animationFrame);
+      window.removeEventListener('resize', measureLoop);
+    };
+  }, [categories.length]);
+
+  const carouselCategories = [
+    ...categories.map((category) => ({category, isClone: false})),
+    ...categories.map((category) => ({category, isClone: true})),
+  ];
+
   return (
-    <section className={styles.features}>
-      <div className="container">
-        <div className={styles.featureGrid}>
-        {categories.map((category) => (
-          <Feature
-            key={category.id}
-            title={category.title}
-            description={category.description}
-            icon={categoryIcons[category.icon]}
-            path={category.path}
-          />
-        ))}
+    <section className={styles.features} aria-label="Portfolio categories">
+      <div className={styles.content}>
+        <div
+          className={styles.carousel}
+          onMouseEnter={() => {
+            isHovered.current = true;
+          }}
+          onMouseLeave={() => {
+            isHovered.current = false;
+          }}
+          onFocusCapture={() => {
+            isFocused.current = true;
+          }}
+          onBlurCapture={(event) => {
+            const nextTarget = event.relatedTarget;
+            if (
+              !(nextTarget instanceof Node) ||
+              !event.currentTarget.contains(nextTarget)
+            ) {
+              isFocused.current = false;
+            }
+          }}
+          onTouchStart={() => {
+            isTouching.current = true;
+          }}
+          onTouchEnd={finishTouch}
+          onTouchCancel={finishTouch}>
+          <div className={styles.carouselControls}>
+            <button
+              type="button"
+              className={styles.carouselButton}
+              aria-label="Previous categories"
+              aria-controls="homepage-category-carousel"
+              onClick={() => scrollBySlide(-1)}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              className={styles.carouselButton}
+              aria-label="Next categories"
+              aria-controls="homepage-category-carousel"
+              onClick={() => scrollBySlide(1)}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+          <div
+            id="homepage-category-carousel"
+            className={styles.carouselViewport}
+            ref={carouselRef}
+            role="region"
+            aria-label="Portfolio categories"
+            aria-roledescription="carousel"
+            tabIndex={0}>
+            {carouselCategories.map(({category, isClone}, index) => (
+              <div
+                key={`${category.id}-${index}`}
+                className={styles.slide}
+                aria-hidden={isClone || undefined}
+                role={isClone ? undefined : 'group'}
+                aria-roledescription={isClone ? undefined : 'slide'}
+                aria-label={
+                  isClone
+                    ? undefined
+                    : `${index + 1} of ${categories.length}: ${category.title}`
+                }>
+                <Feature
+                  title={category.title}
+                  description={category.description}
+                  icon={categoryIcons[category.icon]}
+                  path={category.path}
+                  isClone={isClone}
+                />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

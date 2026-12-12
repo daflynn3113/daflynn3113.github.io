@@ -33,8 +33,8 @@
 }
 
 .aboutSection {
-  padding-top: 1.5rem;
-  padding-bottom: 0;
+  padding-top: 0;
+  padding-bottom: 1.5rem;
 }
 
 .aboutSection h2 {
@@ -46,7 +46,6 @@
 
 .aboutSection p,
 .closingSection p {
-  max-width: 1050px;
   color: var(--ifm-color-emphasis-700);
   font-size: 1rem;
   line-height: 1.65;
@@ -56,10 +55,14 @@
   margin-bottom: 0;
 }
 
+.closingSection p:last-child {
+  margin-bottom: 0;
+}
+
 .closingSection {
-  padding-top: 1.5rem;
+  padding-top: 0;
   padding-bottom: 0;
-  border-top: 1px solid var(--ifm-color-emphasis-200);
+  border-top: 0;
 }
 
 .closingSection h2 {
@@ -75,12 +78,11 @@
   }
 
   .aboutSection {
-    padding-top: 1.25rem;
+    padding-top: 0;
   }
 
   .closingSection {
-    padding-top: 1.25rem;
-    padding-bottom: 2rem;
+    padding-top: 0;
   }
 }
 
