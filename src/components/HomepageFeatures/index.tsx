@@ -1,5 +1,5 @@
 
-import {useEffect, useRef} from 'react';
+import React, {useEffect, useRef} from 'react';
 import type {ReactNode} from 'react';
 import {usePluginData} from '@docusaurus/useGlobalData';
 import Heading from '@theme/Heading';
