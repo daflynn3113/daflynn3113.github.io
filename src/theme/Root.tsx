@@ -1,6 +1,22 @@
 
 import React, { Component, type ReactNode } from "react";
 
+type AnalyticsWindow = Window & {
+  dataLayer?: unknown[];
+  gtag?: (...args: unknown[]) => void;
+};
+
+if (typeof window !== "undefined") {
+  const analyticsWindow = window as AnalyticsWindow;
+  analyticsWindow.dataLayer = analyticsWindow.dataLayer ?? [];
+
+  if (typeof analyticsWindow.gtag !== "function") {
+    analyticsWindow.gtag = (...args) => {
+      analyticsWindow.dataLayer?.push(args);
+    };
+  }
+}
+
 type ErrorBoundaryProps = {
   children: ReactNode;
 };
