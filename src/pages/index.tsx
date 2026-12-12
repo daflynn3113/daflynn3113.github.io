@@ -1,5 +1,5 @@
 
-import type {ReactNode} from 'react';
+import React, {type ReactNode} from 'react';
 import Layout from '@theme/Layout';
 import HomepageFeatures from '@site/src/components/HomepageFeatures';
 
