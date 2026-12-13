@@ -22,7 +22,7 @@ export default function Home(): ReactNode {
           </p>
         </div>
       </header>
-<p>&nbsp;</p>
+
       <main>
         <HomepageFeatures />
 
@@ -46,7 +46,7 @@ export default function Home(): ReactNode {
         </section>
 
         <section className={`container ${styles.closingSection}`}>
-          <p>&nbsp;</p>
+
           <h2>Making complex things easier to understand.</h2>
           
           <p>
@@ -55,7 +55,7 @@ export default function Home(): ReactNode {
             extensive technical-writing experience and an interest in
             the evolving practices of documentation engineering.
           </p>
-          <p>&nbsp;</p>
+
         </section>
       </main>
     </Layout>
